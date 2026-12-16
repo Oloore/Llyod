@@ -1,19 +1,18 @@
 body {
     font-family: Arial, sans-serif;
     background: #dc0f91;
-    display: flex;
-    justify-content: center;
-    align-items: center;
     min-height: 100vh;
     margin: 0;
-    padding: 20px;
+    padding: 0;
 }
 
 #game {
     background: white;
     width: 700px;
     max-width: 90%;
+    box-sizing: border-box;
     padding: 25px;
+    margin: 40px auto;
     border-radius: 10px;
     box-shadow: 0 0 15px rgba(0,0,0,0.15);
 }

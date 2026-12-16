@@ -1,0 +1,67 @@
+<style>
+    .main-navbar {
+        background: #30213f;
+        padding: 16px 30px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 15px;  
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .navbar-logo {
+        color: white;
+        font-size: 25px;
+        font-weight: bold;
+        text-decoration: none;
+    }
+
+    .navbar-links {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+
+    .navbar-links a {
+        color: white;
+        text-decoration: none;
+        font-size: 15px;
+        transition: color 0.3s;
+    }
+
+    .navbar-links a:hover {
+        color: #d5a8ff;
+    }
+
+    .navbar-links .register-link {
+        background: #8956b5;
+        padding: 9px 15px;
+        border-radius: 7px;
+    }
+</style>
+
+<nav class="main-navbar">
+    <a href="{{ url_for('home') }}" class="navbar-logo">
+        Llyod
+    </a>
+
+    <div class="navbar-links">
+        <a href="{{ url_for('home') }}">Home</a>
+        <a href="{{ url_for('profile') }}">Profile</a>
+        <a href="/progress">Progress</a>
+        <a href="http://localhost:5173/">Library</a>
+        <a href="{{ url_for('books') }}">Books</a>
+
+        {% if current_user.is_authenticated %}
+            <a href="{{ url_for('logout') }}">Logout</a>
+        {% else %}
+            <a href="{{ url_for('login') }}">Login</a>
+            <a href="{{ url_for('register') }}" class="register-link">
+                Register
+            </a>
+        {% endif %}
+    </div>
+</nav>
