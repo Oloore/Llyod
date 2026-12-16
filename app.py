@@ -21,7 +21,6 @@ from flask_login import (
 from flask_cors import CORS
 from extensions import db, login_manager
 from models import User, Book
-import os
 app = Flask(__name__)
 
 # Application configuration
@@ -462,7 +461,7 @@ def api_login():
 
         login_user(user)
 
-        return jsonify({s
+        return jsonify({
             "success": True,
             "message": "Login successful!",
             "username": user.username
