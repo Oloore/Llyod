@@ -37,7 +37,7 @@ if database_url.startswith("postgres://"):
         "postgres://", "postgresql://", 1
     )
 
-app.config["SQLALCHEMY_DATABASE_URI"] = database_url"
+app.config["SQLALCHEMY_DATABASE_URI"] = database_url
 app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 
 CORS(
