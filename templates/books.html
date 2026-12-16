@@ -1,0 +1,56 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Book Library</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <h1>My Book Library</h1>
+
+    <a href="{{ url_for('add_book') }}">+ Add New Book</a>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <p class="{{ category }}">{{ message }}</p>
+        {% endfor %}
+    {% endwith %}
+
+    <div class="book-container">
+
+        {% for book in books %}
+
+            <div class="book-card">
+
+                {% if book.cover_image %}
+                    <img src="{{ book.cover_image }}"
+                         alt="{{ book.title }} cover">
+                {% endif %}
+
+                <h2>{{ book.title }}</h2>
+
+                <p>Author: {{ book.author }}</p>
+
+                <p>Genre: {{ book.genre }}</p>
+
+                {% if book.published_year %}
+                    <p>Published: {{ book.published_year }}</p>
+                {% endif %}
+
+            </div>
+
+        {% else %}
+
+            <p>Your library is currently empty. Add your first book!</p>
+
+        {% endfor %}
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,22 @@
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Private configuration and databases
+.env
+.env.*
+!.env.example
+*.db
+*.sqlite
+*.sqlite3
+instance/
+
+# Svelte
+frontend/node_modules/
+frontend/.svelte-kit/
+frontend/build/
+
+# VS Code
+.vscode/
